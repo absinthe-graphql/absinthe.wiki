@@ -1,6 +1,6 @@
 # Scalar Recipes
 
-1. UUID
+### UUID
 
 ```elixir
 @desc """
@@ -30,7 +30,7 @@ defmodule MyApp.Schema.Types.Custom.UUID do
 end
 ```
 
-2. JSON (using [Jason](https://github.com/michalmuskala/jason))
+### JSON (using [Jason](https://github.com/michalmuskala/jason))
 ```elixir
 defmodule MyApp.Schema.Types.Custom.JSON do
   use Absinthe.Schema.Notation
