@@ -34,7 +34,7 @@ end
 ```elixir
 defmodule MyApp.Schema.Types.Custom.JSON do
   @moduledoc """
-  The Json scalar type to allow arbitrary JSON values to be passed in or out.
+  The Json scalar type allows arbitrary JSON values to be passed in and out.
   """
   use Absinthe.Schema.Notation
 
