@@ -1,6 +1,54 @@
 # Scalar Recipes
 
-### UUID
+### UUID (using [UUID](https://github.com/zyro/elixir-uuid))
+```elixir
+defmodule MyApp.Schema.Types.Custom.UUID do
+  @moduledoc """
+  The UUID scalar type allows UUID4 compliant strings to be passed in and out.
+  Requires `{ :uuid, "~> 1.1" }` package: https://github.com/zyro/elixir-uuid
+  """
+  use Absinthe.Schema.Notation
+
+  scalar :uuid, name: "UUID" do
+    description("""
+    The `UUID` scalar type represents UUID4 compliant string data, represented as UTF-8
+    character sequences. The UUID type is most often used to represent unique
+    human-readable ID strings.
+    """)
+
+    serialize(&encode/1)
+    parse(&decode/1)
+  end
+
+  @spec decode(Absinthe.Blueprint.Input.String.t()) :: {:ok, term()} | :error
+  @spec decode(Absinthe.Blueprint.Input.Null.t()) :: {:ok, nil}
+  defp decode(%Absinthe.Blueprint.Input.String{value: value}) do
+    case UUID.info(value) do
+      {:ok, result} ->
+        if Keyword.get(result, :version) == 4 do
+          {:ok, Keyword.get(result, :uuid)}
+        else
+          :error
+        end
+
+      _ ->
+        :error
+    end
+  end
+
+  defp decode(%Absinthe.Blueprint.Input.Null{}) do
+    {:ok, nil}
+  end
+
+  defp decode(_) do
+    :error
+  end
+
+  defp encode(value), do: value
+end
+```
+
+### UUID (using [Ecto.UUID](https://github.com/elixir-ecto/ecto/blob/master/lib/ecto/uuid.ex))
 
 ```elixir
 @desc """
