@@ -23,16 +23,11 @@ defmodule MyApp.Schema.Types.Custom.UUID4 do
   @spec decode(Absinthe.Blueprint.Input.String.t()) :: {:ok, term()} | :error
   @spec decode(Absinthe.Blueprint.Input.Null.t()) :: {:ok, nil}
   defp decode(%Absinthe.Blueprint.Input.String{value: value}) do
-    case UUID.info(value) do
-      {:ok, result} ->
-        if Keyword.get(result, :version) == 4 do
-          {:ok, Keyword.get(result, :uuid)}
-        else
-          :error
-        end
-
-      _ ->
-        :error
+    with {:ok, result} <- UUID.info(value),
+         %{version: 4, uuid: uuid} <- Map.new(result) do
+      {:ok, uuid}
+    else
+      _ -> :error
     end
   end
 
