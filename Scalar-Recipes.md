@@ -2,17 +2,17 @@
 
 ### UUID (using [UUID](https://github.com/zyro/elixir-uuid))
 ```elixir
-defmodule MyApp.Schema.Types.Custom.UUID do
+defmodule MyApp.Schema.Types.Custom.UUID4 do
   @moduledoc """
-  The UUID scalar type allows UUID4 compliant strings to be passed in and out.
+  The UUID4 scalar type allows UUID4 compliant strings to be passed in and out.
   Requires `{ :uuid, "~> 1.1" }` package: https://github.com/zyro/elixir-uuid
   """
   use Absinthe.Schema.Notation
 
-  scalar :uuid, name: "UUID" do
+  scalar :uuid4, name: "UUID4" do
     description("""
-    The `UUID` scalar type represents UUID4 compliant string data, represented as UTF-8
-    character sequences. The UUID type is most often used to represent unique
+    The `UUID4` scalar type represents UUID4 compliant string data, represented as UTF-8
+    character sequences. The UUID4 type is most often used to represent unique
     human-readable ID strings.
     """)
 
