@@ -93,7 +93,7 @@ defmodule MyApp.Schema.Types.Custom.JSON do
   end
 
   # Jason.decode/2 accepts the following keys options: :atoms, :atoms!,
-  # :strings and fun where fun is fun/1. A word of cuation for :atoms
+  # :strings and fun where fun is fun/1. A word of caution for :atoms
   # and :atoms!: ensure users cannot send in arbitrary atom keys, as this
   # could exhaust the limit of atoms available in the BEAM VM.
   @spec decode(Absinthe.Blueprint.Input.String.t()) :: {:ok, term()} | :error
