@@ -5,7 +5,7 @@
 defmodule MyApp.Schema.Types.Custom.UUID4 do
   @moduledoc """
   The UUID4 scalar type allows UUID4 compliant strings to be passed in and out.
-  Requires `{ :uuid, "~> 1.1" }` package: https://github.com/zyro/elixir-uuid
+  Requires `{ :elixir_uuid, "~> 1.2" }` package: https://github.com/zyro/elixir-uuid
   """
   use Absinthe.Schema.Notation
 
