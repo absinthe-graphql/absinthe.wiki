@@ -144,9 +144,7 @@ defmodule MyApp.Schema.Types.Custom.JSON do
     {:ok, nil}
   end
 
-  defp decode(_) do
-    :error
-  end
+  defp decode(_), do: :error
 
   @spec encode(Timex.Duration.t()) :: String.t() | {:error, term()}
   defp encode(%Timex.Duration{} = value) do
@@ -154,6 +152,7 @@ defmodule MyApp.Schema.Types.Custom.JSON do
   end
 
   defp encode(_), do: :error
+
   defp decode(%Absinthe.Blueprint.Input.Null{}) do
     {:ok, nil}
   end
