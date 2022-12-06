@@ -36,9 +36,7 @@ defmodule MyApp.Schema.Types.Custom.UUID4 do
     {:ok, nil}
   end
 
-  defp decode(_) do
-    :error
-  end
+  defp decode(_), do: :error
 
   defp encode(value), do: value
 end
@@ -77,9 +75,7 @@ defmodule MyApp.Schema.Types.Custom.UUID4 do
     {:ok, nil}
   end
 
-  defp decode(_) do
-    :error
-  end
+  defp decode(_), do: :error
 
   defp encode(value), do: value
 end
@@ -114,6 +110,35 @@ defmodule MyApp.Schema.Types.Custom.JSON do
       _ -> :error
     end
   end
+@moduledoc """
+  The Duration scalar type allows ISO 8601 Duration's to be utilized by Absinthe based Schemas
+
+  Utilizes the Timex.Duration module.
+
+  References:
+  https://en.wikipedia.org/wiki/ISO_8601#Durations
+  https://moment.github.io/luxon/api-docs/index.html#duration
+
+  Requires `{ :timex, ">= 0.0.0" }` package: https://github.com/bitwalker/timex
+  """
+  use Absinthe.Schema.Notation
+
+  scalar :duration, name: "Duration" do
+    description("""
+    The `Duration` scalar type represents an ISO 8601 compliant time duration. For example,
+    "P3Y6M4DT12H30M5S" represents a duration of "three years, six months, four days,
+    twelve hours, thirty minutes, and five seconds".
+    """)
+
+    serialize(&encode/1)
+    parse(&decode/1)
+  end
+
+  @spec decode(Absinthe.Blueprint.Input.String.t()) :: {:ok, term()} | :error
+  @spec decode(Absinthe.Blueprint.Input.Null.t()) :: {:ok, nil}
+  defp decode(%Absinthe.Blueprint.Input.String{value: value}) do
+    Timex.Parse.Duration.Parsers.ISO8601Parser.parse(value)
+  end
 
   defp decode(%Absinthe.Blueprint.Input.Null{}) do
     {:ok, nil}
@@ -122,6 +147,18 @@ defmodule MyApp.Schema.Types.Custom.JSON do
   defp decode(_) do
     :error
   end
+
+  @spec encode(Timex.Duration.t()) :: String.t() | {:error, term()}
+  defp encode(%Timex.Duration{} = value) do
+    Timex.Format.Duration.Formatters.Default.format(value)
+  end
+
+  defp encode(_), do: :error
+  defp decode(%Absinthe.Blueprint.Input.Null{}) do
+    {:ok, nil}
+  end
+
+  defp decode(_), do: :error
 
   defp encode(value), do: value
 end
@@ -167,9 +204,7 @@ defmodule MyApp.Schema.Types.Custom.Money do
     {:ok, nil}
   end
 
-  defp decode(_) do
-    :error
-  end
+  defp decode(_), do: :error
 end
 ```
 
@@ -211,9 +246,7 @@ defmodule MyApp.Schema.Types.Custom.Duration do
     {:ok, nil}
   end
 
-  defp decode(_) do
-    :error
-  end
+  defp decode(_), do: :error
 
   @spec encode(Timex.Duration.t()) :: String.t() | {:error, term()}
   defp encode(%Timex.Duration{} = value) do
