@@ -115,9 +115,7 @@ defmodule MyApp.Schema.Types.Custom.JSON do
     {:ok, nil}
   end
 
-  defp decode(_) do
-    :error
-  end
+  defp decode(_), do: :error
 
   defp encode(value), do: value
 end
